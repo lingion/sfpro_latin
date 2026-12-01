@@ -1,0 +1,6 @@
+id=sfpro_latin
+name=SF Pro + PingFang VF + iOS Emoji (iOS presentation rule)
+version=1.2.0
+versionCode=10002
+author=lingion
+description=Latin: SF Pro VF. CJK: PingFangUI SC VF (wght 100-900). Emoji: Apple Color Emoji (iOS 26.4) in place of the system emoji font. Every other font follows the presentation rule of iOS: what iOS draws as an emoji is drawn as that emoji, what it draws as text comes from a text font. Overlays font_fallback.xml + fonts.xml + fonts_base.xml. Ships a Zygisk font preloader so apps whose module mounts get restored (Play Integrity Fix, Unlimited Photos) keep these fonts instead of crashing. Requires kernel_umount disabled.
