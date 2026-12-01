@@ -12,3 +12,6 @@ __pycache__/
 # 字体二进制不入库: Apple 与 OPPO 私有字体数据不能按开源许可分发,
 # 开源字体同样只随 Release 资产 (模块 zip) 分发, 见 THIRD_PARTY_NOTICES.md
 /module/system/fonts/
+
+# 预加载库 .so 是 build.sh 的产物, 不入库
+/module/zygisk/*.so
