@@ -1,0 +1,14 @@
+# 构建产物、分发 zip 与下载缓存不入库 (分发走 Release 资产)
+/build/
+/dist/
+
+# Python
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
+
+# 字体二进制不入库: Apple 与 OPPO 私有字体数据不能按开源许可分发,
+# 开源字体同样只随 Release 资产 (模块 zip) 分发, 见 THIRD_PARTY_NOTICES.md
+/module/system/fonts/
