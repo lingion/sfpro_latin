@@ -48,8 +48,11 @@ module/
 主要成员里 5 个是 Apple 字体（SF Pro 两份、SF Pro 子集、PingFang、表情字体），2 个是 OPPO
 字体（O Sans、OPPO Serif SC），其余 67 个是开源字体（Noto 系、Source Sans Pro、Roboto 等）。
 
-字体清单引用 213 个文件：68 个模块随附，145 个引用设备上本来就有的原厂文件，比如
+三份字体清单合计引用 221 个不同的文件：74 个模块随附，147 个引用设备上的原厂路径，比如
 NotoColorEmojiFlags.ttf（区域指示符对组成旗）。模块只在 `module/system/fonts/` 放它改动的字体。
+147 个原厂路径里有 5 个（NotoColorEmojiLegacy.ttf 和 4 个 ZawDecode 缅甸文字体）是 ROM
+原始清单就带着的引用，原样保留；在从这台 PKX110 拉取的 /system/fonts/ 副本里没有这 5 个
+文件，系统对打不开的文件按缺字处理（真机全量表情契约在这份清单下跑过，见已知限制）。
 
 ## 呈现规则是怎么实现的
 
