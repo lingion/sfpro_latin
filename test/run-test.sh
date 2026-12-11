@@ -237,7 +237,7 @@ $EMOJI_REFS"
         "$PY" -I "$ROOT/test/emoji_sweep.py" "$TABLE" "$EMOJI_DATA" "$IOS_FONT" \
             "$OUT/sweep-emoji.txt" "$OUT/sweep-text.txt" | tee "$OUT/sweep-lists.txt" || return 1
         adb_ push "$OUT/sweep-emoji.txt" "$OUT/sweep-text.txt" "$REMOTE/cand/" > /dev/null || return 1
-        MODULE_FONT_NAMES="$(sed 's|^    "/system/fonts/\(.*\)",$|\1|p' "$ROOT/build/font_paths.inc" | LC_ALL=C sort)"
+        MODULE_FONT_NAMES="$(sed -n 's|^    "/system/fonts/\(.*\)",$|\1|p' "$ROOT/build/font_paths.inc" | LC_ALL=C sort)"
         echo "== font directories"
         for dir in fonts-old fonts; do
             adb_ shell "mkdir -p $REMOTE/$dir; rm -f $REMOTE/$dir/*; \
