@@ -25,7 +25,11 @@ INC="$ROOT/build/font_paths.inc"
     echo "static const char* const kFontPaths[] = {"
     # .DS_Store 是 Finder 留下的目录元数据, 不是字体: 进了预热清单会让每个应用进程
     # 永远带着一条 warmed N-1 of N 的警告 (zip 打包同样排除它)。
+    # 反斜杠与双引号按 C 字符串字面量转义 (先反斜杠后引号): 不转义会让生成的 .inc
+    # 提前闭合字符串或带非法转义序列, 预热路径被截断甚至编译失败。
     (cd "$MODULE/system/fonts" && find . -type f ! -name .DS_Store | sed 's|^\./||' | LC_ALL=C sort) | while IFS= read -r f; do
+        f="${f//\\/\\\\}"
+        f="${f//\"/\\\"}"
         echo "    \"/system/fonts/$f\","
     done
     echo "};"
