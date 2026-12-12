@@ -123,6 +123,19 @@ class BuildScript(unittest.TestCase):
         run_build(self.base, self.bindir)
         self.assertEqual(self.recorded_paths(), ["/system/fonts/My Font.ttf"])
 
+    def test_font_name_with_a_quote_or_backslash_stays_valid_c(self):
+        # A double quote closes the generated C string early and a backslash forms an invalid
+        # escape: the include no longer compiles (or, with a stand-in compiler, warms a
+        # truncated path). Both characters must be escaped in the string literal.
+        self.font('q"uote.ttf')
+        self.font("back\\slash.ttf")
+        run_build(self.base, self.bindir)
+        with open(os.path.join(self.base, "recorded.inc")) as handle:
+            text = handle.read()
+        literals = re.findall(r'"((?:[^"\\]|\\.)*)"', text)
+        names = [literal.replace('\\"', '"').replace("\\\\", "\\") for literal in literals]
+        self.assertEqual(names, ["/system/fonts/back\\slash.ttf", '/system/fonts/q"uote.ttf'])
+
     def test_plain_font_directory_generates_one_path_per_file(self):
         self.font("B.ttf")
         self.font("A.ttf")
