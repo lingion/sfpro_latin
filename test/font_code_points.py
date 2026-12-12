@@ -2,8 +2,8 @@
 """Print the characters a font can draw, one per line as hex code points.
 
 usage: font_code_points.py <font>          every code point of the Unicode cmap subtables
-       font_code_points.py --vs16 <font>   every "code point FE0F" pair the font maps itself
-                                          (its cmap format 14 table, non-default mappings)
+       font_code_points.py --vs16 <font>   every "code point FE0F" pair of the font's cmap
+                                          format 14 table, default and explicit mappings alike
 """
 import sys
 

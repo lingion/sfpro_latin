@@ -237,7 +237,7 @@ $EMOJI_REFS"
         "$PY" -I "$ROOT/test/emoji_sweep.py" "$TABLE" "$EMOJI_DATA" "$IOS_FONT" \
             "$OUT/sweep-emoji.txt" "$OUT/sweep-text.txt" | tee "$OUT/sweep-lists.txt" || return 1
         adb_ push "$OUT/sweep-emoji.txt" "$OUT/sweep-text.txt" "$REMOTE/cand/" > /dev/null || return 1
-        MODULE_FONT_NAMES="$(sed 's|^    "/system/fonts/\(.*\)",$|\1|p' "$ROOT/build/font_paths.inc" | LC_ALL=C sort)"
+        MODULE_FONT_NAMES="$(sed -n 's|^    "/system/fonts/\(.*\)",$|\1|p' "$ROOT/build/font_paths.inc" | LC_ALL=C sort)"
         echo "== font directories"
         for dir in fonts-old fonts; do
             adb_ shell "mkdir -p $REMOTE/$dir; rm -f $REMOTE/$dir/*; \
@@ -531,11 +531,15 @@ for PHASE in $PHASES; do
                         || fail "emoji-candidate ($FAILURES failures)"
                     ;;
                 emoji-restored)
-                    MAPPED="$(summary_of 's/^MODULE-FONTS-MAPPED ([0-9]*) of ([0-9]*).*/\1 of \2/p' "$OUTFILE")"
+                    # The harness prints "MODULE-FONTS-MAPPED <mapped> of <total>"; the verdict
+                    # needs the two numbers, not the whole "N of N" string against the count.
+                    MAPPED="$(summary_of 's/^MODULE-FONTS-MAPPED ([0-9]*) of ([0-9]*).*/\1/p' "$OUTFILE")"
+                    MAPPED_TOTAL="$(summary_of 's/^MODULE-FONTS-MAPPED ([0-9]*) of ([0-9]*).*/\2/p' "$OUTFILE")"
+                    FONT_COUNT="$(echo "$MODULE_FONT_NAMES" | wc -l | tr -d ' ')"
                     grep -q "^EXIT 0" "$OUTFILE" && grep -q "^EMOJI-TEST PASS" "$OUTFILE" \
-                        && [ "$MAPPED" = "$(echo "$MODULE_FONT_NAMES" | wc -l | tr -d ' ')" ] \
-                        && pass "emoji-restored (after the real preloader ran and the module paths went back to the system's own files: $MAPPED font files mapped, $SAMPLES samples pass)" \
-                        || fail "emoji-restored (font files mapped: ${MAPPED:-none}; $FAILURES failures)"
+                        && [ -n "$MAPPED" ] && [ "$MAPPED" = "$FONT_COUNT" ] && [ "$MAPPED_TOTAL" = "$FONT_COUNT" ] \
+                        && pass "emoji-restored (after the real preloader ran and the module paths went back to the system's own files: $MAPPED of $MAPPED_TOTAL font files mapped, $SAMPLES samples pass)" \
+                        || fail "emoji-restored (font files mapped: ${MAPPED:-none} of ${MAPPED_TOTAL:-?}, expected $FONT_COUNT; $FAILURES failures)"
                     ;;
             esac
             ;;
